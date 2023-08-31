@@ -173,3 +173,47 @@ Ruby・Rails は
 Rails Guide: http://railman.net/railsguides/6.1/autoloading_and_reloading_constants.html
 
 Railsにおいてファイル名とトップレベルの定数名は一致が必要です。例えば、`app/models/user.rb`を作ったならば、そこのトップレベルの定数名は`User`である必要があります。すなわち、`app/model/user.rb`には`class User`といった定義しなければならないということです。
+
+### コールバック
+Rails Guide: https://railsguides.jp/active_record_callbacks.html
+
+コールバックとは、オブジェクトのライフサイクル期間における特定の瞬間に呼び出されるメソッドのことです。コールバックを利用することで、Active Recordオブジェクトが作成・保存・更新・削除・検証・データベースからの読み込み、などのイベント発生時に常に実行されるコードを書けるようになります。
+
+例えばこういった使い方をします
+```
+def show
+  @user = User.find(params[:id])
+end
+
+def edit
+  @user = User.find(params[:id])
+end
+
+def update
+  @user = User.find(params[:id])
+  @user.update(update_params)
+end
+```
+
+↓
+
+```
+# set_userメソッドがshow, edit, udpateメソッドが呼ばれる直前に実行される
+before_action :set_user, only: %i[show edit update]
+
+def show
+end
+
+def edit
+end
+
+def update
+  @user.update(update_params)
+end
+
+private 
+
+def set_user
+  @user = User.find(params[:id])
+end
+```
