@@ -217,3 +217,5 @@ def set_user
   @user = User.find(params[:id])
 end
 ```
+
+ほかにもいろいろなタイミングで処理が追加できるので暇があったら調べてみてください。
